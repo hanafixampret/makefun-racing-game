@@ -30,8 +30,12 @@ export function createInput(target) {
     else if (RIGHT.has(event.code)) right = true;
     else if (UP.has(event.code)) up = true;
     else if (DOWN.has(event.code)) down = true;
-    else if (DRIFT.has(event.code)) drift = true;
-    else if (CONFIRM.has(event.code)) {
+    // Space is both the handbrake and the start/restart key: hold it to drift, and its
+    // first press also queues a confirm (ignored while racing, starts on the title).
+    else if (DRIFT.has(event.code)) {
+      drift = true;
+      if (!event.repeat) actions |= ACTION_CONFIRM;
+    } else if (CONFIRM.has(event.code)) {
       if (!event.repeat) actions |= ACTION_CONFIRM;
     } else if (PAUSE.has(event.code)) {
       if (!event.repeat) actions |= ACTION_PAUSE;
